@@ -1,0 +1,5 @@
+{
+  "name": "HealthTruth - 智能健康辟谣",
+  "description": "基于 AI 大模型与权威医学数据的健康信息真伪辨别工具。上传文字或图片，快速获取科学、权威的辟谣分析。",
+  "requestFramePermissions": []
+}
