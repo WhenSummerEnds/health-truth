@@ -1,0 +1,6 @@
+name = "health-truth-api"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+# 环境变量在部署时设置

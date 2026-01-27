@@ -65,10 +65,10 @@ const App: React.FC = () => {
     setHistory(getHistory());
   }, []);
 
-  // Admin keyboard shortcut: Ctrl+Shift+S to open settings
+  // Admin keyboard shortcut: Ctrl+Alt+S to open settings
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey && e.shiftKey && e.key === 'S') {
+      if (e.ctrlKey && e.altKey && e.key === 's') {
         e.preventDefault();
         setShowSettings(true);
       }
@@ -229,7 +229,7 @@ const App: React.FC = () => {
           </div>
           
           <div className="flex items-center gap-2">
-             {/* 设置按钮已隐藏 - 管理员按 Ctrl+Shift+S 打开设置 */}
+             {/* 设置按钮已隐藏 - 管理员按 Ctrl+Alt+S 打开设置 */}
              <button 
                onClick={() => setShowHistory(true)}
                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-full transition-colors"

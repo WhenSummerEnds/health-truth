@@ -190,9 +190,54 @@ const callDeepSeek = async (
   mimeType: string = "image/jpeg",
   sourceWebsites?: SourceWebsite[]
 ): Promise<AnalysisResult> => {
+  // 后端代理模式：使用 Worker API
+  if (ADMIN_CONFIG.useBackendProxy && ADMIN_CONFIG.backendUrl) {
+    try {
+      const response = await fetch(ADMIN_CONFIG.backendUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'deepseek',
+          text,
+          imageBase64,
+          mimeType
+        })
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(`Backend Error: ${errData.error || response.statusText}`);
+      }
+
+      const data = await response.json();
+
+      // Worker 返回的是原始 DeepSeek API 格式，需要解析
+      if (data.choices && data.choices[0]?.message?.content) {
+        const outputText = data.choices[0].message.content;
+        const verdict = parseVerdict(outputText);
+        const summary = extractSection(outputText, "SUMMARY:", "DETAILS:");
+        const detailedExplanation = extractSection(outputText, "DETAILS:");
+        const sources = extractMarkdownLinks(outputText);
+
+        return {
+          verdict,
+          summary: summary || "无法获取摘要",
+          detailedExplanation: detailedExplanation || outputText,
+          sources,
+        };
+      }
+
+      throw new Error("Invalid response from backend");
+    } catch (error) {
+      console.error("Backend proxy error:", error);
+      throw error;
+    }
+  }
+
+  // 客户端模式：直接调用 DeepSeek API
   const apiKey = ADMIN_CONFIG.keys.deepseek;
   if (!apiKey) {
-    throw new Error("DeepSeek API Key 未配置。请联系管理员配置。");
+    throw new Error("DeepSeek API Key 未配置。请在设置中输入您的 API Key。");
   }
 
   const url = 'https://api.deepseek.com/chat/completions';

@@ -29,3 +29,5 @@ test_*.png
 debug_*.png
 accuracy_results_*.json
 nul
+
+.vercel
