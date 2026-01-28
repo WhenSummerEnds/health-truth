@@ -43,7 +43,7 @@ export const ADMIN_CONFIG = {
    */
   keys: {
     gemini: process.env.API_KEY || '',
-    deepseek: 'sk-de192af41f0141a29a059ca45024f78e', // 临时用于客户端模式测试
+    deepseek: '', // 部署时清空，用户在设置中输入自己的 Key
     glm: process.env.GLM_API_KEY || '',
     moonshot: process.env.MOONSEARCH_API_KEY || '',
     qwen: process.env.QWEN_API_KEY || '',

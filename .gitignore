@@ -1,33 +1,35 @@
-# Logs
-logs
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+build/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 日志
 *.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# 系统文件
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
 
-# Test files
-test_*.py
-test_*.png
+# 临时文件
+*.tmp
+*.temp
+
+# 测试结果和截图
 debug_*.png
+test_*.png
 accuracy_results_*.json
-nul
-
-.vercel
+ 屏幕截图*.jpg
