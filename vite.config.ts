@@ -11,13 +11,25 @@ export default defineConfig(({ mode }) => {
       },
       plugins: [react()],
       define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+        // V2 Environment Variables
+        'process.env.VITE_ES_HOST': JSON.stringify(env.VITE_ES_HOST),
+        'process.env.VITE_ES_INDEX': JSON.stringify(env.VITE_ES_INDEX),
+        'process.env.VITE_API_GATEWAY': JSON.stringify(env.VITE_API_GATEWAY),
+        'process.env.VITE_DEFAULT_MODEL': JSON.stringify(env.VITE_DEFAULT_MODEL),
       },
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),
+          '@src': path.resolve(__dirname, 'src'),
+          '@components': path.resolve(__dirname, 'src/components'),
+          '@services': path.resolve(__dirname, 'src/services'),
+          '@types': path.resolve(__dirname, 'src/types'),
+          '@config': path.resolve(__dirname, 'src/config'),
         }
+      },
+      build: {
+        outDir: 'dist',
+        sourcemap: false,
       }
     };
 });

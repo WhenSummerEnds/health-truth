@@ -2,6 +2,7 @@
 import { AnalysisResult, VerdictType, ModelProvider, GroundingChunk, SourceWebsite } from "../types";
 import { ADMIN_CONFIG } from "../adminConfig";
 import { searchWithBing } from "./searchService";
+import { searchRumorDatabase, getDatabaseStats } from "./rumorDatabase";
 
 // 定义消息内容部分的类型
 interface ContentPart {
@@ -368,6 +369,25 @@ export const verifyHealthClaim = async (
 ): Promise<AnalysisResult> => {
 
   try {
+    // 1. 优先查询预存谣言库
+    if (text && text.trim().length > 0) {
+      const matchedRumors = searchRumorDatabase(text);
+      if (matchedRumors.length > 0) {
+        const bestMatch = matchedRumors[0];
+        // 如果匹配分数足够高（>=60），直接返回预存结果
+        if (bestMatch.matchScore >= 60) {
+          console.log(`[预存库命中] ID: ${bestMatch.entry.id}, 匹配度: ${bestMatch.matchScore}, 类型: ${bestMatch.matchType}`);
+          return {
+            verdict: bestMatch.entry.verdict,
+            summary: bestMatch.entry.summary,
+            detailedExplanation: bestMatch.entry.detailedExplanation,
+            sources: bestMatch.entry.sources.map(s => ({ web: { title: s.name, uri: s.url } })),
+          };
+        }
+      }
+    }
+
+    // 2. 预存库未命中，调用 AI
     return await callDeepSeek(text, imageBase64, mimeType, sourceWebsites);
   } catch (error) {
     console.error("Analysis Service Error:", error);

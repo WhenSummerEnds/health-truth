@@ -2,6 +2,7 @@
 import React from 'react';
 import { AccessLog, VerdictType } from '../types';
 import { ADMIN_CONFIG } from '../adminConfig';
+import { getDatabaseStats } from '../services/rumorDatabase';
 
 interface Props {
   isOpen: boolean;
@@ -12,6 +13,7 @@ interface Props {
 export const StatsDashboard: React.FC<Props> = ({ isOpen, onClose, logs }) => {
   if (!isOpen) return null;
 
+  const dbStats = getDatabaseStats();
   const total = logs.length;
   const verdictCounts = logs.reduce((acc, log) => {
     acc[log.verdict] = (acc[log.verdict] || 0) + 1;
@@ -36,6 +38,7 @@ export const StatsDashboard: React.FC<Props> = ({ isOpen, onClose, logs }) => {
                  Webhook: {ADMIN_CONFIG.statsWebhookUrl ? '已配置' : '未配置'}
                </span>
                <span>本地缓存: {logs.length} 条</span>
+               <span>预存谣言库: {dbStats.totalCount} 条</span>
             </div>
           </div>
           <button onClick={onClose} className="bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors">
@@ -68,6 +71,44 @@ export const StatsDashboard: React.FC<Props> = ({ isOpen, onClose, logs }) => {
                 {getCount(VerdictType.MISLEADING) + getCount(VerdictType.UNPROVEN) + getCount(VerdictType.UNCERTAIN)}
               </p>
               <p className="text-xs text-gray-400 mt-1">需要更多证据</p>
+            </div>
+          </div>
+
+          {/* 预存谣言库统计 */}
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mb-8">
+            <div className="px-6 py-4 border-b border-gray-100 bg-blue-50/50">
+              <h3 className="font-bold text-gray-800">预存谣言库统计</h3>
+              <p className="text-xs text-gray-500 mt-1">数据来源：中国互联网联合辟谣平台、科普中国、丁香医生</p>
+            </div>
+            <div className="p-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                <div className="text-center">
+                  <p className="text-4xl font-black text-blue-600">{dbStats.totalCount}</p>
+                  <p className="text-sm text-gray-500 mt-1">总条目</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-4xl font-black text-red-600">{dbStats.verdicts[VerdictType.FALSE] || 0}</p>
+                  <p className="text-sm text-gray-500 mt-1">虚假谣言</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-4xl font-black text-green-600">{dbStats.verdicts[VerdictType.TRUE] || 0}</p>
+                  <p className="text-sm text-gray-500 mt-1">真实信息</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-4xl font-black text-orange-600">{dbStats.verdicts[VerdictType.MISLEADING] || 0}</p>
+                  <p className="text-sm text-gray-500 mt-1">误导信息</p>
+                </div>
+              </div>
+              <div className="mt-4">
+                <p className="text-sm font-medium text-gray-700 mb-2">分类分布</p>
+                <div className="flex flex-wrap gap-2">
+                  {dbStats.categoryList.map((cat) => (
+                    <span key={cat} className="px-3 py-1 bg-gray-100 rounded-full text-xs text-gray-600">
+                      {cat}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 

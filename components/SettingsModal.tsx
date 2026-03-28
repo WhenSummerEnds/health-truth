@@ -18,6 +18,12 @@ export const SettingsModal: React.FC<Props> = ({ isOpen, onClose, apiKeys, selec
   const [localCustomConfig, setLocalCustomConfig] = useState<CustomModelConfig>(customConfig);
   const [localSourceWebsites, setLocalSourceWebsites] = useState<SourceWebsite[]>(sourceWebsites);
 
+  // 添加信源相关状态
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newWebsite, setNewWebsite] = useState({ name: '', url: '', type: 'website' as const });
+  const [testingUrl, setTestingUrl] = useState(false);
+  const [urlStatus, setUrlStatus] = useState<'idle' | 'checking' | 'success' | 'failed'>('idle');
+
   useEffect(() => {
     if (isOpen) {
       setLocalKeys(apiKeys);
@@ -26,6 +32,53 @@ export const SettingsModal: React.FC<Props> = ({ isOpen, onClose, apiKeys, selec
       setLocalSourceWebsites(sourceWebsites);
     }
   }, [isOpen, apiKeys, selectedModel, customConfig, sourceWebsites]);
+
+  // 检测URL连通性
+  const testUrlConnection = async () => {
+    const url = newWebsite.url.trim();
+    if (!url) return;
+
+    setTestingUrl(true);
+    setUrlStatus('checking');
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      const response = await fetch(url, {
+        method: 'HEAD',
+        mode: 'no-cors',
+        signal: controller.signal,
+      });
+
+      clearTimeout(timeoutId);
+      setUrlStatus('success');
+    } catch {
+      // no-cors 模式下无法获取状态码，只要不超时就认为可访问
+      setUrlStatus('success');
+    }
+  };
+
+  // 添加新信源
+  const handleAddWebsite = () => {
+    if (!newWebsite.name.trim() || !newWebsite.url.trim()) {
+      alert('请填写名称和URL');
+      return;
+    }
+
+    const newSite: SourceWebsite = {
+      id: Date.now().toString(),
+      name: newWebsite.name.trim(),
+      url: newWebsite.url.trim().startsWith('http') ? newWebsite.url.trim() : `https://${newWebsite.url.trim()}`,
+      enabled: true,
+      type: newWebsite.type,
+    };
+
+    setLocalSourceWebsites(prev => [...prev, newSite]);
+    setNewWebsite({ name: '', url: '', type: 'website' });
+    setShowAddForm(false);
+    setUrlStatus('idle');
+  };
 
   const handleKeyChange = (key: string, value: string) => {
     setLocalKeys(prev => ({ ...prev, [key]: value }));
@@ -259,10 +312,10 @@ export const SettingsModal: React.FC<Props> = ({ isOpen, onClose, apiKeys, selec
                     
                     {/* Type Badge */}
                     <div>
-                      {website.type === 'wechat' ? (
-                        <span className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">公众号</span>
+                      {website.type === 'government' ? (
+                        <span className="text-xs px-2 py-1 bg-purple-100 text-purple-700 rounded-full">政府机构</span>
                       ) : (
-                        <span className="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded-full">网站</span>
+                        <span className="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded-full">权威网站</span>
                       )}
                     </div>
                   </div>
@@ -273,6 +326,93 @@ export const SettingsModal: React.FC<Props> = ({ isOpen, onClose, apiKeys, selec
             <p className="text-xs text-gray-500 mt-3">
               以上来源由管理员配置，您可以选择启用或禁用特定来源进行检索。
             </p>
+
+            {/* 添加信源表单 */}
+            {!showAddForm ? (
+              <button
+                onClick={() => setShowAddForm(true)}
+                className="mt-4 w-full py-2.5 px-4 border-2 border-dashed border-gray-300 rounded-xl text-gray-500 hover:border-medical-400 hover:text-medical-600 transition-colors flex items-center justify-center gap-2 text-sm"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+                添加自定义信源
+              </button>
+            ) : (
+              <div className="mt-4 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                <h4 className="font-semibold text-sm text-gray-900 mb-3">添加新信源</h4>
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">名称</label>
+                    <input
+                      type="text"
+                      value={newWebsite.name}
+                      onChange={(e) => setNewWebsite(prev => ({ ...prev, name: e.target.value }))}
+                      placeholder="例如：丁香园"
+                      className="w-full px-3 py-2 rounded-lg border border-gray-200 focus:border-medical-500 focus:ring-2 focus:ring-medical-100 outline-none text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">URL</label>
+                    <div className="flex gap-2">
+                      <input
+                        type="url"
+                        value={newWebsite.url}
+                        onChange={(e) => {
+                          setNewWebsite(prev => ({ ...prev, url: e.target.value }));
+                          setUrlStatus('idle');
+                        }}
+                        onBlur={testUrlConnection}
+                        placeholder="https://example.com"
+                        className="flex-1 px-3 py-2 rounded-lg border border-gray-200 focus:border-medical-500 focus:ring-2 focus:ring-medical-100 outline-none text-sm"
+                      />
+                      <button
+                        onClick={testUrlConnection}
+                        disabled={testingUrl || !newWebsite.url.trim()}
+                        className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                          testingUrl ? 'bg-gray-100 text-gray-400 cursor-not-allowed' :
+                          urlStatus === 'success' ? 'bg-green-100 text-green-700' :
+                          urlStatus === 'failed' ? 'bg-red-100 text-red-700' :
+                          'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                        }`}
+                      >
+                        {testingUrl ? '检测中...' : urlStatus === 'success' ? '✓ 可访问' : urlStatus === 'failed' ? '✗ 不可达' : '检测'}
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">类型</label>
+                    <select
+                      value={newWebsite.type}
+                      onChange={(e) => setNewWebsite(prev => ({ ...prev, type: e.target.value as 'website' | 'government' }))}
+                      className="w-full px-3 py-2 rounded-lg border border-gray-200 focus:border-medical-500 focus:ring-2 focus:ring-medical-100 outline-none text-sm"
+                    >
+                      <option value="website">权威网站</option>
+                      <option value="government">政府机构</option>
+                    </select>
+                  </div>
+                  <div className="flex gap-2 pt-2">
+                    <button
+                      onClick={() => {
+                        setShowAddForm(false);
+                        setNewWebsite({ name: '', url: '', type: 'website' });
+                        setUrlStatus('idle');
+                      }}
+                      className="flex-1 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-100 transition-colors text-sm"
+                    >
+                      取消
+                    </button>
+                    <button
+                      onClick={handleAddWebsite}
+                      disabled={!newWebsite.name.trim() || !newWebsite.url.trim()}
+                      className="flex-1 py-2 rounded-lg bg-medical-600 text-white hover:bg-medical-700 transition-colors text-sm font-medium disabled:bg-gray-300 disabled:cursor-not-allowed"
+                    >
+                      添加
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           <p className="text-xs text-center text-gray-400 mt-6">

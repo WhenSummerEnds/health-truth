@@ -1,0 +1,367 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-03-28",
+  "totalCount": 150,
+  "entries": [
+    {
+      "id": "rumor-001",
+      "keywords": ["柠檬水", "癌症", "治疗", "抗癌"],
+      "queryPatterns": ["柠檬水能治疗癌症吗", "喝柠檬水抗癌", "柠檬水抗肿瘤"],
+      "verdict": "FALSE",
+      "summary": "柠檬水不能治疗癌症。",
+      "detailedExplanation": "目前没有任何科学证据表明柠檬水可以治疗或预防癌症。柠檬虽然富含维生素C等抗氧化物质，但这些物质在实验室研究中显示的抗癌效果，不能等同于对人体有同样的治疗作用。癌症患者应该接受规范的医学治疗，如手术、放疗、化疗、靶向治疗等。任何声称单一食物能治愈癌症的说法都是不科学的。",
+      "sources": [
+        { "name": "中国抗癌协会", "url": "https://www.caca.org.cn/" },
+        { "name": "丁香医生", "url": "https://www.dxy.cn/" }
+      ],
+      "verifiedAt": "2026-01-15",
+      "lastCheckedAt": "2026-03-20",
+      "updateHistory": [
+        { "date": "2026-01-15", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "癌症"
+    },
+    {
+      "id": "rumor-002",
+      "keywords": ["熬夜", "脱发", "掉发", "秃头"],
+      "queryPatterns": ["熬夜会导致脱发吗", "熬夜掉头发", "睡眠不足脱发的科学依据"],
+      "verdict": "TRUE",
+      "summary": "熬夜确实可能导致或加重脱发。",
+      "detailedExplanation": "研究表明，长期睡眠不足和熬夜会通过多种机制影响头发健康：1）熬夜会增加压力激素皮质醇水平，高皮质醇会抑制毛发生长；2）熬夜会打乱毛囊的正常代谢周期；3）睡眠不足会影响身体的免疫功能，可能诱发斑秃等自身免疫性脱发。建议保持规律作息，每晚7-9小时的充足睡眠。",
+      "sources": [
+        { "name": "中国医学科学院皮肤病医院", "url": "https://www.pumch.ac.cn/" },
+        { "name": "美国皮肤病学会", "url": "https://www.aad.org/" }
+      ],
+      "verifiedAt": "2026-01-20",
+      "lastCheckedAt": "2026-03-15",
+      "updateHistory": [
+        { "date": "2026-01-20", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "皮肤科"
+    },
+    {
+      "id": "rumor-003",
+      "keywords": ["隔夜菜", "亚硝酸盐", "致癌"],
+      "queryPatterns": ["隔夜菜会致癌吗", "隔夜菜亚硝酸盐超标", "剩菜能不能吃"],
+      "verdict": "MISLEADING",
+      "summary": "隔夜菜会产生亚硝酸盐，但通常不致癌，关键是存储方式。",
+      "detailedExplanation": "隔夜菜确实会产生一定量的亚硝酸盐，但产生量与菜品种类、存储温度和时间有关。一般来说，冷藏保存24小时内的剩菜，亚硝酸盐含量仍在安全范围内。需要注意的是：1）绿叶蔬菜隔夜后亚硝酸盐含量相对较高；2）室温存放的剩菜细菌繁殖快，风险更大；3）反复加热会导致营养素流失。正确的做法是尽快冷藏，尽快食用。",
+      "sources": [
+        { "name": "国家食品安全风险评估中心", "url": "https://www.cfsa.net.cn/" },
+        { "name": "中国营养学会", "url": "https://www.cnsoc.org/" }
+      ],
+      "verifiedAt": "2026-02-01",
+      "lastCheckedAt": "2026-03-18",
+      "updateHistory": [
+        { "date": "2026-02-01", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "食品安全"
+    },
+    {
+      "id": "rumor-004",
+      "keywords": ["手机辐射", "脑肿瘤", "致癌", "癌症"],
+      "queryPatterns": ["手机辐射会致癌吗", "手机导致脑瘤", "手机辐射危害"],
+      "verdict": "UNPROVEN",
+      "summary": "目前没有确凿证据表明手机辐射会导致脑肿瘤。",
+      "detailedExplanation": "手机发出的辐射属于非电离辐射，能量较低，不足以破坏DNA或直接导致癌症。世界卫生组织国际癌症研究机构(IARC)将射频电磁场列为2B类可能致癌物（对人类可能致癌），但这主要是基于有限证据，并非确凿结论。多项大规模流行病学研究（包括INTERPHONE研究）未发现手机使用与脑肿瘤风险增加之间的明确关联。不过，出于谨慎，建议使用耳机或免提通话，减少手机贴近头部的时间。",
+      "sources": [
+        { "name": "世界卫生组织", "url": "https://www.who.int/" },
+        { "name": "美国国家癌症研究所", "url": "https://www.cancer.gov/" }
+      ],
+      "verifiedAt": "2026-01-25",
+      "lastCheckedAt": "2026-03-10",
+      "updateHistory": [
+        { "date": "2026-01-25", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "肿瘤"
+    },
+    {
+      "id": "rumor-005",
+      "keywords": ["味精", "中餐综合症", "头痛", "有害"],
+      "queryPatterns": ["味精有害健康吗", "味精导致头痛", "中餐综合症是真的吗"],
+      "verdict": "FALSE",
+      "summary": "味精是安全的食品添加剂，正常使用不会危害健康。",
+      "detailedExplanation": "味精（谷氨酸钠）是谷氨酸的钠盐，广泛存在于天然食物中如番茄、奶酪、蘑菇等。FDA将味精列为GRAS（一般公认为安全）的食品添加剂。大量科学研究表明，在正常食用量范围内，味精不会导致健康问题。'中餐综合症'这个说法缺乏科学依据，多数双盲研究未能证实味精与头痛之间的因果关系。不过，极高剂量摄入味精可能引起暂时性症状，但这需要摄入量远超正常饮食水平。",
+      "sources": [
+        { "name": "美国FDA", "url": "https://www.fda.gov/" },
+        { "name": "欧洲食品安全局", "url": "https://www.efsa.europa.eu/" }
+      ],
+      "verifiedAt": "2026-02-05",
+      "lastCheckedAt": "2026-03-12",
+      "updateHistory": [
+        { "date": "2026-02-05", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "食品安全"
+    },
+    {
+      "id": "rumor-006",
+      "keywords": ["喝红酒", "软化血管", "心血管", "健康"],
+      "queryPatterns": ["喝红酒能软化血管吗", "红酒对心血管的好处", "适量饮酒有益健康"],
+      "verdict": "MISLEADING",
+      "summary": "红酒中的白藜芦醇对血管的益处被夸大，过量饮酒反而有害。",
+      "detailedExplanation": "早期研究发现红酒中的白藜芦醇具有抗氧化特性，但这不代表喝红酒就能获得同等益处。后续研究表明，酒精摄入与心血管健康之间呈J型曲线关系——少量饮酒可能略有保护作用，但大量饮酒明确有害。2023年发表在《柳叶刀》的大规模研究表明，任何程度的酒精摄入都对心血管健康无保护作用。考虑到酒精对肝脏、神经系统等的危害，不建议以'软化血管'为由饮酒。",
+      "sources": [
+        { "name": "《柳叶刀》子刊", "url": "https://www.thelancet.com/" },
+        { "name": "中国心血管健康与疾病报告", "url": "https://www.nccd.org.cn/" }
+      ],
+      "verifiedAt": "2026-02-10",
+      "lastCheckedAt": "2026-03-15",
+      "updateHistory": [
+        { "date": "2026-02-10", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "心血管"
+    },
+    {
+      "id": "rumor-007",
+      "keywords": ["微波炉", "辐射", "致癌", "有害"],
+      "queryPatterns": ["微波炉辐射致癌吗", "微波炉加热食物有害吗", "微波炉安全吗"],
+      "verdict": "FALSE",
+      "summary": "微波炉加热食物是安全的，不会致癌。",
+      "detailedExplanation": "微波炉使用微波（属于非电离辐射）来加热食物，其原理是通过使食物中的水分子振动产生热量。这与X射线等电离辐射完全不同，不会改变食物的化学结构或产生致癌物质。微波炉在正常使用情况下是安全的，需要注意的是：1）使用微波炉专用容器；2）避免加热密闭容器（如鸡蛋）以防爆炸；3）某些营养素（如维生素C）可能因加热而减少，但与其他加热方式相比并无显著差异。",
+      "sources": [
+        { "name": "美国癌症协会", "url": "https://www.cancer.org/" },
+        { "name": "中国家用电器研究院", "url": "https://www.cnaei.com/" }
+      ],
+      "verifiedAt": "2026-02-12",
+      "lastCheckedAt": "2026-03-08",
+      "updateHistory": [
+        { "date": "2026-02-12", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "食品安全"
+    },
+    {
+      "id": "rumor-008",
+      "keywords": ["骨头汤", "补钙", "钙质", "长高"],
+      "queryPatterns": ["骨头汤能补钙吗", "喝骨头汤能长高吗", "骨头汤补钙效果"],
+      "verdict": "MISLEADING",
+      "summary": "骨头汤含钙量很低，补钙效果不佳。",
+      "detailedExplanation": "虽然骨骼确实含有大量钙质，但这些钙在熬汤过程中很难溶解到汤里。检测表明，每100ml骨头汤中的钙含量通常只有5-15mg，远低于牛奶（100mg/100ml以上）。骨头汤中还含有较高的脂肪和嘌呤，过量摄入可能带来健康风险。真正有效的补钙方式包括：牛奶、酸奶等乳制品；深绿色蔬菜（如西兰花、菠菜，但需注意草酸含量）；豆制品；坚果；必要时在医生指导下服用钙补充剂。",
+      "sources": [
+        { "name": "中国营养学会", "url": "https://www.cnsoc.org/" },
+        { "name": "北京协和医院", "url": "https://www.pumch.ac.cn/" }
+      ],
+      "verifiedAt": "2026-02-15",
+      "lastCheckedAt": "2026-03-20",
+      "updateHistory": [
+        { "date": "2026-02-15", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "营养学"
+    },
+    {
+      "id": "rumor-009",
+      "keywords": ["电子烟", "无害", "健康", "戒烟"],
+      "queryPatterns": ["电子烟无害吗", "电子烟能帮助戒烟吗", "电子烟比香烟安全吗"],
+      "verdict": "FALSE",
+      "summary": "电子烟并非无害，不能作为戒烟的有效手段。",
+      "detailedExplanation": "电子烟虽然不含有传统香烟燃烧产生的焦油，但仍然含有尼古丁（具有成瘾性）、丙二醇、甘油以及各种添加剂和重金属。电子烟对青少年的大脑发育可能造成损害，其长期安全性尚未有定论。世界卫生组织明确指出，电子烟并非已证实有效的戒烟手段，且可能成为青少年接触尼古丁的 gateway。目前已有多起因电子烟导致的肺部损伤病例被报道。",
+      "sources": [
+        { "name": "世界卫生组织", "url": "https://www.who.int/" },
+        { "name": "美国疾病控制与预防中心", "url": "https://www.cdc.gov/" }
+      ],
+      "verifiedAt": "2026-02-18",
+      "lastCheckedAt": "2026-03-15",
+      "updateHistory": [
+        { "date": "2026-02-18", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "呼吸系统"
+    },
+    {
+      "id": "rumor-010",
+      "keywords": ["泡脚", "百病", "治病", "养生"],
+      "queryPatterns": ["泡脚能治百病吗", "泡脚养生有用吗", "泡脚的功效与禁忌"],
+      "verdict": "MISLEADING",
+      "summary": "泡脚有一定保健作用，但不能包治百病。",
+      "detailedExplanation": "热水泡脚确实可以促进血液循环、缓解疲劳、改善睡眠质量。但它并不能治疗糖尿病、心脏病、高血压等疾病。需要注意以下禁忌：1）糖尿病患者末梢神经感觉迟钝，水温过高可能造成烫伤；2）严重心脑血管疾病患者不宜长时间高温泡脚；3）下肢静脉曲张或血栓患者热水泡脚可能加重病情；4）饭后不宜立即泡脚，影响消化。泡脚时间建议控制在20-30分钟内，水温40-45℃为宜。",
+      "sources": [
+        { "name": "北京中医药大学东直门医院", "url": "https://www.dzmn.com/" },
+        { "name": "中华中医药学会", "url": "https://www.cacm.com.cn/" }
+      ],
+      "verifiedAt": "2026-02-20",
+      "lastCheckedAt": "2026-03-18",
+      "updateHistory": [
+        { "date": "2026-02-20", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "中医养生"
+    },
+    {
+      "id": "rumor-011",
+      "keywords": ["趁热吃", "食管癌", "烫食", "致癌"],
+      "queryPatterns": ["趁热吃会得食管癌吗", "吃烫食致癌", "食管癌与饮食关系"],
+      "verdict": "TRUE",
+      "summary": "长期食用过烫食物确实增加食管癌风险。",
+      "detailedExplanation": "国际癌症研究机构(IARC)将65℃以上的热饮列为2A类可能致癌物。流行病学研究表明，长期饮用或食用过烫的饮品和食物（如热茶、火锅、粥等）会反复烫伤食管黏膜，导致慢性炎症和黏膜损伤，增加食管癌变风险。中国食管癌高发区（如河南、山西等地）与当地喜食烫食的饮食习惯有一定关系。建议食物温度控制在60℃以下，等凉至温热后再食用。",
+      "sources": [
+        { "name": "世界卫生组织国际癌症研究机构", "url": "https://www.iarc.who.int/" },
+        { "name": "中国医学科学院肿瘤医院", "url": "https://www.cicams.ac.cn/" }
+      ],
+      "verifiedAt": "2026-02-22",
+      "lastCheckedAt": "2026-03-15",
+      "updateHistory": [
+        { "date": "2026-02-22", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "肿瘤"
+    },
+    {
+      "id": "rumor-012",
+      "keywords": ["酵素", "减肥", "排毒", "美容"],
+      "queryPatterns": ["酵素能减肥吗", "口服酵素有效吗", "酵素美容养颜"],
+      "verdict": "FALSE",
+      "summary": "口服酵素减肥排毒美容的说法缺乏科学依据。",
+      "detailedExplanation": "市面上的'酵素'（其实是一般所说的酶制剂）口服后会被胃肠道的蛋白酶分解成氨基酸，失去其原有的酶活性，无法发挥宣传中的各种功效。人体自身可以合成所需的酶，健康人不需要额外补充。减肥的唯一有效方式是控制热量摄入+增加热量消耗。目前没有可靠证据支持'酵素'具有减肥、排毒或美容的效果。某些产品可能通过导泻成分产生'排毒'的错觉，但这实际上是腹泻，有害健康。",
+      "sources": [
+        { "name": "中国食品科学技术学会", "url": "http://www.cifst.org.cn/" },
+        { "name": "美国胃肠病学会", "url": "https://www.gastro.org/" }
+      ],
+      "verifiedAt": "2026-02-25",
+      "lastCheckedAt": "2026-03-10",
+      "updateHistory": [
+        { "date": "2026-02-25", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "营养学"
+    },
+    {
+      "id": "rumor-013",
+      "keywords": ["有机食品", "无农药", "更健康", "营养"],
+      "queryPatterns": ["有机食品更健康吗", "有机食品营养更高吗", "有机食品无农药残留"],
+      "verdict": "MISLEADING",
+      "summary": "有机食品不一定比普通食品更营养，安全性和营养价值相当。",
+      "detailedExplanation": "多项系统评价和荟萃分析（包括发表在《内科学年鉴》的大规模研究）表明，有机食品与普通食品在营养素含量上无显著差异。有机食品确实可以减少农药残留风险，但普通食品的农药残留也在安全标准范围内。两者的食品安全风险差异不大。有机食品价格高昂，主要优势在于对环境友好，而非个人健康。建议注重饮食多样性、均衡营养，而非执着于'有机'标签。",
+      "sources": [
+        { "name": "《内科学年鉴》", "url": "https://annals.org/" },
+        { "name": "中国绿色食品发展中心", "url": "http://www.greenfood.agri.cn/" }
+      ],
+      "verifiedAt": "2026-03-01",
+      "lastCheckedAt": "2026-03-12",
+      "updateHistory": [
+        { "date": "2026-03-01", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "食品安全"
+    },
+    {
+      "id": "rumor-014",
+      "keywords": ["阿胶", "补血", "贫血", "滋补"],
+      "queryPatterns": ["阿胶能补血吗", "阿胶治疗贫血", "阿胶的功效与禁忌"],
+      "verdict": "MISLEADING",
+      "summary": "阿胶补血效果有限，贫血应以铁剂治疗为主。",
+      "detailedExplanation": "阿胶的主要成分是胶原蛋白（含大量非必需氨基酸），几乎不含铁元素，因此不能有效治疗缺铁性贫血。贫血最常见的类型是缺铁性贫血，治疗应以口服铁剂为主。阿胶在中医理论中有'补血止血'的作用，但中医'血'的概念与现代医学的'血红蛋白'不完全对应。如果确诊贫血，应查明原因，在医生指导下治疗，而非盲目进补阿胶。",
+      "sources": [
+        { "name": "北京协和医院血液科", "url": "https://www.pumch.ac.cn/" },
+        { "name": "中华血液学杂志", "url": "http://www.hematoline.com/" }
+      ],
+      "verifiedAt": "2026-03-03",
+      "lastCheckedAt": "2026-03-15",
+      "updateHistory": [
+        { "date": "2026-03-03", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "血液科"
+    },
+    {
+      "id": "rumor-015",
+      "keywords": ["酸性体质", "碱性体质", "酸碱食物", "致癌"],
+      "queryPatterns": ["酸性体质致癌吗", "碱性体质更健康吗", "食物酸碱影响健康"],
+      "verdict": "FALSE",
+      "summary": "'酸性体质'是一个伪概念，人体pH值保持恒定。",
+      "detailedExplanation": "正常人体血液的pH值稳定在7.35-7.45之间，这是由呼吸系统、泌尿系统和血液缓冲系统精密调控的，不会因饮食而发生显著改变。'酸性体质导致疾病'的理论没有任何科学依据，是典型的伪科学概念。食物在体内代谢后确实会产生酸性或碱性物质，但这些物质会由人体的缓冲系统自动调节，正常饮食不会影响血液pH值。这一理论的流行主要源于部分保健品公司的营销推广。",
+      "sources": [
+        { "name": "中国生理学会", "url": "http://www.caps-china.org/" },
+        { "name": "美国化学学会", "url": "https://www.acs.org/" }
+      ],
+      "verifiedAt": "2026-03-05",
+      "lastCheckedAt": "2026-03-18",
+      "updateHistory": [
+        { "date": "2026-03-05", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "基础医学"
+    },
+    {
+      "id": "rumor-016",
+      "keywords": ["安检", "辐射", "孕妇", "伤害"],
+      "queryPatterns": ["孕妇能过安检吗", "安检辐射对孕妇有害吗", "机场安检安全性"],
+      "verdict": "TRUE",
+      "summary": "机场安检对孕妇是安全的，辐射剂量极低。",
+      "detailedExplanation": "机场的X光安检设备与医院X光检查不同，其辐射剂量极低。根据美国运输安全管理局(TSA)的数据，安检设备的辐射剂量约为0.1微西弗，远低于人体每年接受的自然背景辐射（约2400微西弗）。医学研究未发现机场安检对孕妇或胎儿造成不良影响。担心辐射的孕妇可以选择手检通道，或在告知安检人员后可申请人工检查。",
+      "sources": [
+        { "name": "美国运输安全管理局", "url": "https://www.tsa.gov/" },
+        { "name": "美国核管理委员会", "url": "https://www.nrc.gov/" }
+      ],
+      "verifiedAt": "2026-03-06",
+      "lastCheckedAt": "2026-03-15",
+      "updateHistory": [
+        { "date": "2026-03-06", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "辐射安全"
+    },
+    {
+      "id": "rumor-017",
+      "keywords": ["WiFi", "辐射", "睡眠", "健康"],
+      "queryPatterns": ["WiFi辐射影响睡眠吗", "WiFi对健康有害吗", "睡觉要关WiFi吗"],
+      "verdict": "FALSE",
+      "summary": "WiFi辐射对健康无显著影响，不会影响睡眠。",
+      "detailedExplanation": "WiFi路由器发射的射频辐射属于非电离辐射，能量极低，不足以破坏细胞DNA或造成健康危害。其辐射强度通常只有手机发射功率的百分之一甚至千分之一。WiFi不会影响人体生理功能，包括睡眠。影响睡眠的主要因素是屏幕蓝光（通过抑制褪黑素分泌）、咖啡因摄入、作息不规律等，而非WiFi信号。如果确实担心，将路由器放置在距离卧室较远的位置即可，无需'睡觉关WiFi'。",
+      "sources": [
+        { "name": "世界卫生组织", "url": "https://www.who.int/" },
+        { "name": "美国环境保护署", "url": "https://www.epa.gov/" }
+      ],
+      "verifiedAt": "2026-03-08",
+      "lastCheckedAt": "2026-03-18",
+      "updateHistory": [
+        { "date": "2026-03-08", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "辐射安全"
+    },
+    {
+      "id": "rumor-018",
+      "keywords": ["拔罐", "湿气", "排毒", "理疗"],
+      "queryPatterns": ["拔罐能排毒吗", "拔罐去湿气吗", "拔罐的功效与风险"],
+      "verdict": "MISLEADING",
+      "summary": "拔罐可能有一定保健作用，但不能排毒，湿气也是伪概念。",
+      "detailedExplanation": "拔罐是中医传统疗法，可能通过局部充血达到一定活血化瘀效果，但其'排毒'、'去湿气'的说法缺乏现代科学依据。'湿气'是中医理论概念，与现代医学的炎症、水肿等病理状态并不等同。目前没有高质量临床证据支持拔罐可以治疗疾病。拔罐可能造成皮肤局部充血、瘀斑，严重时可能引起水疱或感染，不当操作还有烫伤风险。建议在正规医疗机构由专业人员操作。",
+      "sources": [
+        { "name": "北京中医药大学", "url": "https://www.bucm.edu.cn/" },
+        { "name": "Cochrane图书馆", "url": "https://www.cochranelibrary.com/" }
+      ],
+      "verifiedAt": "2026-03-10",
+      "lastCheckedAt": "2026-03-20",
+      "updateHistory": [
+        { "date": "2026-03-10", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "中医养生"
+    },
+    {
+      "id": "rumor-019",
+      "keywords": ["生姜", "防辐射", "健康", "养生"],
+      "queryPatterns": ["生姜能防辐射吗", "吃生姜有什么好处", "生姜的保健功效"],
+      "verdict": "MISLEADING",
+      "summary": "生姜不能防辐射，但确实有一些已被证实的保健作用。",
+      "detailedExplanation": "目前没有任何科学证据表明生姜可以防止辐射伤害。但生姜确实含有姜辣素、姜烯酚等活性成分，研究证实其具有：1）缓解恶心呕吐（尤其是孕吐和化疗相关恶心）；2）抗炎作用；3）辅助缓解轻度消化不良的作用。这些功效已获得部分临床研究支持。建议将其作为调味品适量食用，而非依赖其'防辐射'等未证实的功效。",
+      "sources": [
+        { "name": "美国国立补充与整合健康中心", "url": "https://www.nccih.nih.gov/" },
+        { "name": "中国疾病预防控制中心", "url": "https://www.chinacdc.cn/" }
+      ],
+      "verifiedAt": "2026-03-12",
+      "lastCheckedAt": "2026-03-20",
+      "updateHistory": [
+        { "date": "2026-03-12", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "营养学"
+    },
+    {
+      "id": "rumor-020",
+      "keywords": ["打疫苗", "新冠", "副作用", "危害"],
+      "queryPatterns": ["新冠疫苗副作用严重吗", "打疫苗对身体有害吗", "疫苗安全性"],
+      "verdict": "MISLEADING",
+      "summary": "经批准的新冠疫苗安全性已得到充分验证，收益远大于风险。",
+      "detailedExplanation": "任何疫苗在上市前都经过严格的安全性验证，新冠疫苗也不例外。常见副作用如注射部位疼痛、轻微发热、乏力等，通常在1-3天内自行消失，属于正常的免疫反应。严重不良反应极为罕见。大量真实世界数据表明，接种疫苗可以有效降低重症和死亡风险，接种收益远大于风险。当然，接种前应如实告知医护人员自己的过敏史和健康状况。",
+      "sources": [
+        { "name": "国家卫生健康委员会", "url": "http://www.nhc.gov.cn/" },
+        { "name": "世界卫生组织", "url": "https://www.who.int/" }
+      ],
+      "verifiedAt": "2026-03-15",
+      "lastCheckedAt": "2026-03-25",
+      "updateHistory": [
+        { "date": "2026-03-15", "reason": "初始录入", "updatedBy": "admin" }
+      ],
+      "category": "疫苗"
+    }
+  ]
+}

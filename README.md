@@ -1,20 +1,171 @@
+# HealthTruth V2 - 智能健康辟谣系统
+
 <div align="center">
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# Run and deploy your AI Studio app
+## 项目概述
 
-This contains everything you need to run your app locally.
+HealthTruth V2 是一个科学性强、稳定性高的健康辟谣系统，能够：
+- 准确判断健康信息的真伪
+- 基于权威来源提供解释
+- 定期维护，确保信息时效性
+- 适合中国大陆用户
 
-View your app in AI Studio: https://ai.studio/apps/drive/19El1-ukJDjJ-u_DXFUOLWxn9uqrn8vBk
+## 技术架构
 
-## Run Locally
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                         用户端（浏览器）                          │
+│                    React + Vite 静态站点                         │
+└─────────────────────────┬───────────────────────────────────────┘
+                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                     腾讯云 COS + CDN                             │
+│                   静态网站托管 + 加速分发                         │
+└─────────────────────────┬───────────────────────────────────────┘
+                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    腾讯云 API 网关                               │
+│                   统一入口，限流鉴权                              │
+└──────┬───────────────────────────────────────┬─────────────────┘
+       ▼                                       ▼
+┌─────────────────┐                   ┌─────────────────┐
+│   预存谣言库     │                   │   AI 分析云函数  │
+│   （静态 JSON）  │                   │   （按需调用）   │
+└─────────────────┘                   └────────┬────────┘
+                                                │
+                           ┌────────────────────┼────────────────────┐
+                           ▼                    ▼                    ▼
+                    ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+                    │   GLM-4     │     │   Qwen      │     │  DeepSeek   │
+                    │  （智谱）    │     │  （阿里）    │     │  （备选）   │
+                    └─────────────┘     └─────────────┘     └─────────────┘
+```
 
-**Prerequisites:**  Node.js
+## 项目结构
 
+```
+healthtruth-v2/
+├── src/
+│   ├── components/           # React 组件
+│   │   ├── AnalysisResult.tsx
+│   │   ├── QueryInput.tsx
+│   │   └── SourceList.tsx
+│   ├── services/
+│   │   ├── rumorDatabase.ts  # 预存谣言库
+│   │   ├── searchService.ts  # ES 搜索
+│   │   ├── aiService.ts      # AI 模型调用
+│   │   ├── maintenance.ts     # 维护机制
+│   │   └── apiService.ts     # API 入口
+│   ├── types/
+│   │   └── index.ts
+│   ├── config/
+│   │   └── models.ts
+│   ├── App.tsx
+│   └── main.tsx
+├── cloudfunctions/
+│   ├── analyze/             # 分析云函数
+│   │   ├── index.js
+│   │   ├── package.json
+│   │   └── rumors.json
+│   └── maintenance/          # 维护云函数
+│       ├── index.js
+│       └── package.json
+├── data/
+│   └── rumors.json          # 预存谣言库数据
+├── docs/
+│   └── specs/               # 设计文档
+└── README.md
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 快速开始
+
+### 1. 安装依赖
+
+```bash
+npm install
+```
+
+### 2. 配置环境变量
+
+复制 `.env.example` 为 `.env.local` 并填入配置：
+
+```bash
+cp .env.example .env.local
+```
+
+### 3. 启动开发服务器
+
+```bash
+npm run dev
+```
+
+### 4. 构建生产版本
+
+```bash
+npm run build
+```
+
+## 部署
+
+### 前端部署
+
+1. 构建前端：`npm run build`
+2. 上传 `dist` 目录到腾讯云 COS
+3. 配置 CDN 和 SSL 证书
+
+### 云函数部署
+
+1. 进入云函数目录
+2. 配置环境变量（ES_HOST、MODEL_API_KEY 等）
+3. 使用腾讯云 SCF CLI 部署
+
+## 查询流程
+
+1. **预存谣言库匹配** - 缓存优先，匹配度 ≥ 60% 直接返回
+2. **腾讯云 ES 搜索** - 从权威内容索引中检索
+3. **AI 模型分析** - 将搜索结果 + 问题发送给 LLM
+4. **返回结果** - { verdict, summary, details, sources, confidence }
+
+## 模型配置
+
+支持多 Provider：
+
+| Provider | 模型 | 中文能力 | 备注 |
+|----------|------|----------|------|
+| 智谱 | GLM-4 | ⭐⭐⭐⭐⭐ | 推荐，稳定 |
+| 阿里 | Qwen 2.5 | ⭐⭐⭐⭐⭐ | 稳定 |
+| DeepSeek | DeepSeek V3 | ⭐⭐⭐⭐ | 备用 |
+| 自定义 | OpenAI 兼容 | ⭐⭐⭐⭐ | Ollama/LM Studio 等 |
+
+## 维护机制
+
+### 三层更新机制
+
+1. **权威源 RSS 监控** - WHO/CDC/卫健委/丁香园
+2. **AI 预审** - 自动分类更新级别
+3. **人工审核工作台** - 管理员操作
+
+### 更新分类处理
+
+| 类别 | 触发条件 | 处理方式 |
+|------|----------|----------|
+| 内容维护 | 来源链接失效 | 自动修复 |
+| 措辞优化 | 解释更清晰但结论不变 | AI 更新 + 记录 |
+| 解释修订 | 原因解释改变但结论不变 | 人工审核 |
+| 结论反转 | TRUE→FALSE 或 FALSE→TRUE | 专家复核 |
+
+## 成本估算
+
+| 资源 | 规格 | 预估成本 |
+|------|------|----------|
+| COS | 标准存储 + CDN | ¥10-20/月 |
+| API 网关 | 按量计费 | ¥5-10/月 |
+| 云函数 SCF | 按调用计费 | ¥10-20/月 |
+| Elasticsearch | 2核4G单节点 | ¥200-300/月 |
+| **总计** | - | **¥225-350/月** |
+
+## License
+
+MIT

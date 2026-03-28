@@ -124,118 +124,26 @@ export const getSourceWebsites = (): SourceWebsite[] => {
         enabled: true,
         type: 'government'
       },
-      // 权威微信公众号
       {
-        id: 'jiankangshibao',
-        name: '健康时报',
-        url: 'https://mp.weixin.qq.com',
+        id: 'dingxiang',
+        name: '丁香园',
+        url: 'https://www.dxy.cn/',
         enabled: true,
-        type: 'wechat',
-        officialAccount: true
+        type: 'website'
       },
       {
-        id: 'dingxiangyisheng',
-        name: '丁香医生',
-        url: 'https://mp.weixin.qq.com',
+        id: 'nih',
+        name: '美国国立卫生研究院',
+        url: 'https://www.nih.gov/',
         enabled: true,
-        type: 'wechat',
-        officialAccount: true
+        type: 'government'
       },
       {
-        id: 'zhongguojikong',
-        name: '中国疾控动态',
-        url: 'https://mp.weixin.qq.com',
+        id: 'mayoclinic',
+        name: '梅奥诊所',
+        url: 'https://www.mayoclinic.org/',
         enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'guojiaweijianwei',
-        name: '国家卫健委',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'xieheyishengshuo',
-        name: '协和医生说',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'sanjiyichuan',
-        name: '三甲传真',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'yixuejie',
-        name: '医学界',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'yimaitong',
-        name: '医脉通',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'shengmingshibao',
-        name: '生命时报',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'dazhongjiankang',
-        name: '大众健康杂志',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'kexuepiyao',
-        name: '科学辟谣',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'yangshixinwen',
-        name: '央视新闻',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'renminwang',
-        name: '人民网',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
-      },
-      {
-        id: 'renminribao',
-        name: '人民日报',
-        url: 'https://mp.weixin.qq.com',
-        enabled: true,
-        type: 'wechat',
-        officialAccount: true
+        type: 'website'
       }
     ];
 

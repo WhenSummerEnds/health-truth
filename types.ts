@@ -49,8 +49,7 @@ export interface SourceWebsite {
   name: string;
   url: string;
   enabled: boolean;
-  type: 'website' | 'wechat' | 'journal' | 'government';
-  officialAccount?: boolean;
+  type: 'website' | 'government';
 }
 
 export interface SettingsState {

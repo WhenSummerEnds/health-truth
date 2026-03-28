@@ -11,10 +11,6 @@ import { saveToHistory, getHistory, clearHistory, logQuery, getStats, getSourceW
 import { MODELS } from './constants';
 import { ADMIN_CONFIG } from './adminConfig';
 
-// 输入限制常量
-const MAX_TEXT_LENGTH = 5000;
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
-
 const App: React.FC = () => {
   const [inputText, setInputText] = useState('');
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
@@ -35,12 +31,7 @@ const App: React.FC = () => {
   // Settings State
   const [apiKeys, setApiKeys] = useState<Record<string, string>>(() => {
     const stored = localStorage.getItem('ht_api_keys');
-    const configKeys = ADMIN_CONFIG.keys;
-    console.log('[DEBUG] ADMIN_CONFIG.keys:', configKeys);
-    console.log('[DEBUG] ADMIN_CONFIG.keys.deepseek:', configKeys.deepseek);
-    const result = stored ? { ...ADMIN_CONFIG.keys, ...JSON.parse(stored) } : ADMIN_CONFIG.keys;
-    console.log('[DEBUG] Final apiKeys:', result);
-    return result;
+    return stored ? { ...ADMIN_CONFIG.keys, ...JSON.parse(stored) } : ADMIN_CONFIG.keys;
   });
 
   const [selectedModel, setSelectedModel] = useState<ModelProvider>(() => {
@@ -65,19 +56,6 @@ const App: React.FC = () => {
     setHistory(getHistory());
   }, []);
 
-  // Admin keyboard shortcut: Ctrl+Alt+S to open settings
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey && e.altKey && e.key === 's') {
-        e.preventDefault();
-        setShowSettings(true);
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
   const handleSettingsSave = (newKeys: Record<string, string>, newModel: ModelProvider, newCustomConfig: CustomModelConfig, newSourceWebsites?: SourceWebsite[]) => {
     setApiKeys(newKeys);
     setSelectedModel(newModel);
@@ -97,13 +75,6 @@ const App: React.FC = () => {
   const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      // 验证图片大小
-      if (file.size > MAX_IMAGE_SIZE) {
-        const maxSizeMB = (MAX_IMAGE_SIZE / (1024 * 1024)).toFixed(1);
-        alert(`图片过大，请上传 ${maxSizeMB}MB 以内的图片`);
-        if (fileInputRef.current) fileInputRef.current.value = '';
-        return;
-      }
       setSelectedImage(file);
       
       const reader = new FileReader();
@@ -123,13 +94,6 @@ const App: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!inputText.trim() && !selectedImage) return;
-
-    // 验证文本长度
-    if (inputText.length > MAX_TEXT_LENGTH) {
-      setErrorMsg(`输入内容过长，请限制在 ${MAX_TEXT_LENGTH} 字符以内（当前 ${inputText.length} 字符）`);
-      setStatus(AnalysisStatus.ERROR);
-      return;
-    }
 
     setStatus(AnalysisStatus.ANALYZING);
     setErrorMsg(null);
@@ -229,7 +193,19 @@ const App: React.FC = () => {
           </div>
           
           <div className="flex items-center gap-2">
-             {/* 设置按钮已隐藏 - 管理员按 Ctrl+Alt+S 打开设置 */}
+             {/* 后端代理模式下隐藏设置按钮 */}
+             {!isProxyActive && (
+               <button 
+                 onClick={() => setShowSettings(true)}
+                 className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-full transition-colors"
+                 title="配置模型与密钥"
+               >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+               </button>
+             )}
              <button 
                onClick={() => setShowHistory(true)}
                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-full transition-colors"
@@ -281,7 +257,6 @@ const App: React.FC = () => {
                   id="rumor-input"
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  maxLength={MAX_TEXT_LENGTH}
                   placeholder="例如：'每天喝柠檬水可以治疗癌症吗？' 或 '看到朋友圈说熬夜会导致脱发...'"
                   className="w-full h-32 p-4 rounded-xl bg-gray-50 border-gray-200 border focus:bg-white focus:border-medical-500 focus:outline-none transition-colors resize-none text-gray-800 placeholder-gray-400"
                 />
