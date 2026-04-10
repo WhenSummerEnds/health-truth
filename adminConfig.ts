@@ -14,7 +14,7 @@ export const ADMIN_CONFIG = {
    * false (默认): 客户端模式。用户需要在"设置"中输入自己的 API Key，或者你在 keys 中硬编码(有泄露风险)。
    * true  (推荐): 后端代理模式。前端请求你的后端 URL，由后端隐藏 Key 并请求 AI 服务。
    */
-  useBackendProxy: true, // 后端代理模式：使用腾讯云云函数/API 网关
+  useBackendProxy: false, // 改为客户端直接调用，支持 AI 工具联网搜索
 
   /**
    * 后端代理地址
@@ -33,9 +33,18 @@ export const ADMIN_CONFIG = {
   backendUrl: 'https://1341467689-0swfk69nbm.ap-shanghai.tencentscf.com', // 腾讯云函数 URL
 
   /**
-   * 是否启用联网搜索（需要配置 Bing Search API Key）
+   * 是否启用联网搜索
+   * - true: 优先使用 Bing Search（需要配置 bingSearchApiKey）
+   * - false 或 bingSearchApiKey 为空: 自动使用免费的 DuckDuckGo 搜索
    */
-  enableOnlineSearch: false, // 暂时关闭，因为未配置 Bing API Key
+  enableOnlineSearch: true, // 开启联网搜索（使用 DuckDuckGo 免费搜索）
+
+  /**
+   * Bing Search API Key（可选，不配置则使用 DuckDuckGo 免费搜索）
+   * 申请地址: https://portal.azure.com/ （Azure 账号）-> 搜索 "Bing Search" -> 创建免费资源
+   * 免费额度: 每月 1000 次搜索
+   */
+  bingSearchApiKey: '',
 
   /**
    * 默认启用的模型
@@ -52,7 +61,7 @@ export const ADMIN_CONFIG = {
    */
   keys: {
     gemini: process.env.API_KEY || '',
-    deepseek: '', // 部署时清空，用户在设置中输入自己的 Key
+    deepseek: process.env.DEEPSEEK_API_KEY || '', // 从环境变量读取
     glm: process.env.GLM_API_KEY || '',
     moonshot: process.env.MOONSEARCH_API_KEY || '',
     qwen: process.env.QWEN_API_KEY || '',

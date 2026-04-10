@@ -1,7 +1,7 @@
 
 import { AnalysisResult, VerdictType, ModelProvider, GroundingChunk, SourceWebsite } from "../types";
 import { ADMIN_CONFIG } from "../adminConfig";
-import { searchWithBing } from "./searchService";
+import { searchWithBing, searchWithDuckDuckGo } from "./searchService";
 import { searchRumorDatabase, getDatabaseStats } from "./rumorDatabase";
 
 // 定义消息内容部分的类型
@@ -168,7 +168,19 @@ const createWebSearchTool = (sourceWebsites?: SourceWebsite[]) => {
 // 执行搜索并返回结果
 const executeWebSearch = async (query: string, sourceWebsites?: SourceWebsite[]): Promise<string> => {
   try {
-    const results = await searchWithBing(query, sourceWebsites || []);
+    let results: any[] = [];
+
+    // 优先尝试 Bing Search（如果配置了 API Key）
+    if (ADMIN_CONFIG.enableOnlineSearch && ADMIN_CONFIG.bingSearchApiKey) {
+      results = await searchWithBing(query, sourceWebsites || []);
+    }
+
+    // 如果 Bing 没有结果或未配置，使用 DuckDuckGo 免费搜索
+    if (results.length === 0) {
+      console.log("[搜索] Bing 未配置或无结果，使用 DuckDuckGo 搜索");
+      results = await searchWithDuckDuckGo(query, sourceWebsites || []);
+    }
+
     if (results.length === 0) {
       return "未找到相关搜索结果。";
     }
@@ -374,8 +386,8 @@ export const verifyHealthClaim = async (
       const matchedRumors = searchRumorDatabase(text);
       if (matchedRumors.length > 0) {
         const bestMatch = matchedRumors[0];
-        // 如果匹配分数足够高（>=60），直接返回预存结果
-        if (bestMatch.matchScore >= 60) {
+        // 如果匹配分数非常高达标（>=90），直接返回预存结果，否则走 AI 联网搜索获取具体文章链接
+        if (bestMatch.matchScore >= 90) {
           console.log(`[预存库命中] ID: ${bestMatch.entry.id}, 匹配度: ${bestMatch.matchScore}, 类型: ${bestMatch.matchType}`);
           return {
             verdict: bestMatch.entry.verdict,

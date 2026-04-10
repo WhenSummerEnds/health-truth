@@ -108,6 +108,99 @@ export const searchWithBing = async (
 };
 
 /**
+ * 使用 DuckDuckGo HTML 版本进行免费实时搜索
+ * 无需 API Key，直接调用
+ */
+export const searchWithDuckDuckGo = async (
+  query: string,
+  sourceWebsites: SourceWebsite[]
+): Promise<SearchResult[]> => {
+  // 优先使用权威网站的 site: 搜索
+  const enabledWebsites = sourceWebsites.filter(w => w.enabled);
+  let searchQuery = query;
+
+  // 如果有启用权威网站，添加 site: 限制
+  if (enabledWebsites.length > 0) {
+    const regularWebsites = enabledWebsites.filter(w => !w.officialAccount);
+    const siteQueries: string[] = [];
+
+    regularWebsites.forEach(website => {
+      // 从完整 URL 中提取域名
+      try {
+        const url = new URL(website.url);
+        siteQueries.push(`site:${url.hostname}`);
+      } catch (e) {
+        // 如果不是有效 URL，使用原始字符串
+        siteQueries.push(`site:${website.url}`);
+      }
+    });
+
+    if (siteQueries.length > 0) {
+      searchQuery = `${searchQuery} (${siteQueries.join(' OR ')})`;
+    }
+  }
+
+  // 添加健康相关关键词提高搜索质量
+  const healthQuery = `${searchQuery} 健康 医学 辟谣`;
+
+  try {
+    // 使用 DuckDuckGo HTML API（免费，无需 Key）
+    const url = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(healthQuery)}&kl=cn-zh`;
+
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'text/html',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+      },
+    });
+
+    if (!response.ok) {
+      console.error('DuckDuckGo Search Error:', response.status, response.statusText);
+      return [];
+    }
+
+    const html = await response.text();
+
+    // 解析 DuckDuckGo HTML 结果
+    const results: SearchResult[] = [];
+    // DuckDuckGo HTML 格式中的结果以 <a class="result__a" 开头
+    const linkRegex = /<a class="result__a" href="([^"]+)">([^<]+)<\/a>[\s\S]*?<a class="result__snippet"[^>]*>([\s\S]*?)<\/a>/g;
+
+    let match;
+    while ((match = linkRegex.exec(html)) !== null && results.length < 10) {
+      const url = match[1];
+      const title = match[2].replace(/<[^>]+>/g, '').trim();
+      const snippet = match[3].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+
+      // 过滤掉非 http 链接和无效结果
+      if (url.startsWith('http') && title && !title.includes('...')) {
+        results.push({ title, url, snippet });
+      }
+    }
+
+    // 如果正则匹配失败，尝试备用解析方式
+    if (results.length === 0) {
+      const altRegex = /<a[^>]+href="(https?:\/\/[^"]+)"[^>]*>([^<]+)<\/a>/g;
+      while ((match = altRegex.exec(html)) !== null && results.length < 5) {
+        const url = match[1];
+        const title = match[2].replace(/<[^>]+>/g, '').trim();
+        // 跳过 DuckDuckGo 内部链接
+        if (url.startsWith('http') && !url.includes('duckduckgo') && title.length > 10) {
+          results.push({ title, url, snippet: '' });
+        }
+      }
+    }
+
+    console.log(`[DuckDuckGo] 搜索 "${query}" 找到 ${results.length} 条结果`);
+    return results;
+  } catch (error) {
+    console.error('DuckDuckGo search error:', error);
+    return [];
+  }
+};
+
+/**
  * 将搜索结果格式化为上下文文本
  */
 export const formatSearchResults = (results: SearchResult[]): string => {
