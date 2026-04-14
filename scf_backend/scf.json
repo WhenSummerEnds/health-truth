@@ -1,0 +1,17 @@
+{
+  "CB_Version": "2022-06-06",
+  "FunctionName": "healthtruth-backend",
+  "Description": "HealthTruth 智能健康辟谣后端服务",
+  "Runtime": "Nodejs18.15",
+  "Handler": "index.main_handler",
+  "MemorySize": 256,
+  "Timeout": 30,
+  "Environment": {
+    "Variables": {
+      "API_KEY": "YOUR_DEEPSEEK_API_KEY_HERE",
+      "API_BASE": "https://api.deepseek.com"
+    }
+  },
+  "HttpPath": "/api/analyze",
+  "HttpMethod": ["POST", "OPTIONS"]
+}
